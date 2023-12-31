@@ -83,14 +83,21 @@ Après le Three-way handshake qui initialise la connexion. Ils vont se mettre d'
 
 ### 2) Congestion Avoidance
 
-- La congestion avoidance est un mécanisme crucial qui est déclenché une fois que la phase le slow start a atteint un certain seuil, connu sous le nom de seuil de congestion (ssthresh) ou bien une fois qu'un paquet n'est pas retrouvé par le récepteur. Contrairement au slow start qui lui augmente le nombre d'informations de manière exponentielle, la congestion avoidance va augmenter le nombres d'informations de manière linéaire.
+- Après le slow start, la congestion avoidance devient actif donc une fois que la fenêtre de congestion (cwnd) a atteint le seuil de congestion (ssthresh) ou suite à une perte de paquet détectée par le récepteur. Contrairement au slow start qui augmente le cwnd de manière exponentielle, la congestion avoidance augmente cwnd de manière linéaire. Cela signifie que pour chaque RTT (Round-Trip Time) complet sans perte de paquet, cwnd est augmenté de 1 MSS (Maximum Segment Size), ce qui permet une croissance plus contrôlée et réduit le risque de congestion.
+<br> ![téléchargement](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/151d4486-0a64-4158-8c42-1164ab36ac3e)
 
 ### 3) Congestion detection phase
 
--En cas de perte de paquet (détectée par un timeout ou triple accusé de réception dupliqué), TCP réduit ssthresh à la moitié de la valeur actuelle de cwnd et réduit le cwnd et ensuite recommence avec un slow start.
+-En cas de perte de paquet pendant la congestion avoidance (détectée par un timeout ou par la réception de trois accusés de réception dupliqués), TCP réagit en réduisant de moitié la valeur actuelle de ssthresh et en ajustant cwnd. Si la perte est détectée par un timeout, cwnd est réinitialisé à 1 MSS, ce qui signifie que TCP recommence avec une phase slow start. Si la perte est détectée par des accusés de réception dupliqués, TCP entre généralement dans une phase de Fast Recovery (expliqué ci-dessus) où cwnd est réduit à ssthresh mais pas à 1 MSS, permettant ainsi une reprise plus rapide.
 
-<br> ![téléchargement](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/151d4486-0a64-4158-8c42-1164ab36ac3e)
+### 4) Fast Retransmit et Fast recovery
 
+Ces deux mécanismes interviennent après la détection d'une perte de paquet. Ils permettent une récupération plus rapide de la congestion et minimisent les délais de transmission.
+
+- Le Fast Retransmit est déclenché lorsqu'un expéditeur reçoit trois ack dupliqués pour le même paquet. Cela indique généralement qu'un paquet suivant celui acquitté a été reçu, mais pas le paquet lui-même, suggérant ainsi une perte de paquet. Au lieu d'attendre l'expiration du timeur pour retransmettre le paquet perdu, l'expéditeur retransmet immédiatement le paquet pour lequel il a reçu les ack dupliqués. 
+
+![fVsBQ](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/3d1c487e-46c7-4cfd-b4a0-43138add32c1)
+- En voici l'exemple schématique. L'hôte B envoie plusieurs ACKs avec la même valeur (ack=100), qui est le numéro de séquence du segment qu'il s'attend à recevoir après le dernier segment reçu avec succès. Cela indique que l'hôte B a reçu des segments qui suivent celui qui est perdu. Avant même l'expiration du temporisateur associé au segment perdu, l'hôte A retransmet le segment manquant (seq=100 avec 20 octets de données), car il a détecté la perte de paquet à travers les accusés de réception dupliqués.
 
 
 ## Bibliographie et liens utilisés
