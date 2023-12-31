@@ -46,8 +46,12 @@ Le protocole tcp opère sur la couche de transport et y assure une fiabilité da
 
 ### Checksum
 
--Le checksum est une partie cruciale de l'en-tête TCP qui est utilisée pour vérifier l'intégrité des données dans chaque segment TCP.
-
+-Le checksum est une partie cruciale de l'en-tête TCP qui est utilisée pour vérifier l'intégrité des données dans chaque segment TCP et si ces données n'ont pas été endommagées ou modifiées lors du transfert. 
+-Le checksum est calculé en prenant la valeur binaire de tous l'header TCP avec les données.
+ 
+-Déroulement:
+Avant qu'un segment TCP ne soit envoyé, l'émetteur calcule une sorte de résumé des données qu'il contient. Ce résumé est appelé checksum et il l'ajoute au segment TCP qu'il envoie. Lorsque le segment arrive à sa destination, le récepteur calcule à nouveau le checksum pour les données reçues. Celui-ci  est comparé au checksum qui a été envoyé avec les données si les 2 checksums sont égaux tout est bon. Néanmoins, 
+si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant la transmission. Le segment est alors généralement rejeté, et l'émetteur est informé de renvoyer les données.
 
 ### Retransmission des données
 ### Contrôle de flux
