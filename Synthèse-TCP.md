@@ -76,10 +76,22 @@ Après le Three-way handshake qui initialise la connexion. Ils vont se mettre d'
 
 ![Imagereedit](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/ab141b5a-5293-4149-bf42-d0856ddaa9e6)
 
-- Exemple concret avec wireshark
+- Exemple concret avec une trace wireshark tiré d'une vidéo youtube.
 ![Capture d’écran 2023-12-31 à 20 59 52](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/6775c846-b9aa-431f-8c76-77a16ba83af3)
+- On peut voir dans cet exemple d'abord dans le three way handshake que les 2 appareils se sont mis d'accord sur la taille d'un paquet MMS. On peut voir ensuite que la première partie en bleu qui est la première "fenêtre" que 9 paquets sont envoyé et on voit que la collone bytes in flight augmente proportionnellement car elle correspond aux nombres de bits qui n'ont "pas encore été approuvé" par le récepteur car on a pas encore reçu d'ack pour ceux-ci. Quand l'ack est reçu et vient donc approuver que les bits qui n'avaient pas encore été approuvé ont bien été recu, on voit que la fenêtre augmente il y a plus de paquets envoyé comme on peut le voir dans l'image ci-dessous.
+![Capture d’écran 2023-12-31 à 22 02 03](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/a7da71f9-1581-43c8-9015-3ff24a98770b)
 
-- On peut voir dans cet exemple d'abord dans le three way handshake que les 2 appareils se sont mis d'accord sur la taille d'un paquet MMS
+### 2) Congestion Avoidance
+
+- La congestion avoidance est un mécanisme crucial qui est déclenché une fois que la phase le slow start a atteint un certain seuil, connu sous le nom de seuil de congestion (ssthresh) ou bien une fois qu'un paquet n'est pas retrouvé par le récepteur. Contrairement au slow start qui lui augmente le nombre d'informations de manière exponentielle, la congestion avoidance va augmenter le nombres d'informations de manière linéaire.
+
+### 3) Congestion detection phase
+
+-En cas de perte de paquet (détectée par un timeout ou triple accusé de réception dupliqué), TCP réduit ssthresh à la moitié de la valeur actuelle de cwnd et réduit le cwnd et ensuite recommence avec un slow start.
+
+<br> ![téléchargement](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/151d4486-0a64-4158-8c42-1164ab36ac3e)
+
+
 
 ## Bibliographie et liens utilisés
 
