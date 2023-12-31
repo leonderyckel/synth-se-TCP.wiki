@@ -65,6 +65,8 @@ si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant
 
 ## Bibliographie et liens utilisés
 
+IEFT: [https://www.ietf.org/rfc/rfc793.txt](https://www.ietf.org/rfc/rfc793.txt)
+
 Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [https://www.youtube.com/watch?v=UYJP-6mhF6E](https://www.youtube.com/watch?v=UYJP-6mhF6E)
 
 Wikipedia: [https://en.wikipedia.org/wiki/Transmission_Control_Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
