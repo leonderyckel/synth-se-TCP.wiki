@@ -72,10 +72,14 @@ La congestion réseau est donc une réduction de la performance d'un réseau, ca
 
 ### 1) Slow Start
 
-Après le Three-way handshake qui initialise la connexion. Ils vont se mettre d'accord sur la quantité de données qui peuvent être envoyées avant de devoir attendre un accusé de réception (ACK) du destinataire. Ils vont aussi se communiquer la taille maximale d'un segment/paquet (MSS) et en fonction de cette taille, la fenêtre de congestion initiale appellé --> cwnd est égale à 4 si un MSS contient moins ou égale à 1095 octets; 3 si un MSS contient entre 1095 et 2190 octets et 4 si un MSS contient plus de 2190 octets. Une fois que tout cela a été défini, l'algorithme slow start démarre. Après l'envoi des premiers segments, le récepteur acquitte leur réception par un ou plusieurs ACK. Si ces ACK sont correct, l'algorithme slow start va doubler la taille de la fenêtre de congestion (cwnd) pour l'envoi suivant. Ce processus se poursuit jusqu'à ce que le client indique, par un ACK, qu'il n'a pas pu recevoir ou traiter tous les paquets à temps, signalant ainsi une congestion. À ce moment, la valeur de cwnd est réduite de moitié et TCP passe en mode d'évitement de la congestion (Congestion Avoidance). Une autre raison de passer en mode Congestion Avoidance est le dépassement du seuil ssthresh, défini durant le "three-way handshake", qui limite la quantité de données que le démarrage lent peut envoyer avant de passer à l'évitement de la congestion.
+Après le Three-way handshake qui initialise la connexion. Ils vont se mettre d'accord sur la quantité de données qui peuvent être envoyées avant de devoir attendre un accusé de réception (ACK) du destinataire. Ils vont aussi se communiquer la taille maximale d'un segment/paquet (MSS) et en fonction de cette taille, la fenêtre de congestion initiale appellé --> cwnd est égale à 4 si un MSS contient moins ou égale à 1095 octets; 3 si un MSS contient entre 1095 et 2190 octets et 4 si un MSS contient plus de 2190 octets. Une fois que tout cela a été défini, l'algorithme slow start démarre. Après l'envoi des premiers segments, le récepteur acquitte leur réception par un ou plusieurs ACK. Si ces ACK sont correct, l'algorithme slow start va doubler le nombre de données envoyé pour l'envoi suivant. C'est à dire qu'il y aura plus de paquet de taille MMS envoyé d'un coup. Ce processus se poursuit jusqu'à ce que le client indique, par un ACK, qu'il n'a pas pu recevoir ou traiter tous les paquets à temps, signalant ainsi une congestion. À ce moment, la valeur de cwnd est réduite de moitié et TCP passe en mode d'évitement de la congestion (Congestion Avoidance). Une autre raison de passer en mode Congestion Avoidance est le dépassement du seuil ssthresh, défini durant le "three-way handshake", qui limite la quantité de données que le démarrage lent peut envoyer avant de passer à l'évitement de la congestion.
 
 ![Imagereedit](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/ab141b5a-5293-4149-bf42-d0856ddaa9e6)
 
+- Exemple concret avec wireshark
+![Capture d’écran 2023-12-31 à 20 59 52](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/6775c846-b9aa-431f-8c76-77a16ba83af3)
+
+- On peut voir dans cet exemple d'abord dans le three way handshake que les 2 appareils se sont mis d'accord sur la taille d'un paquet MMS
 
 ## Bibliographie et liens utilisés
 
@@ -84,6 +88,8 @@ IEFT: [https://www.ietf.org/rfc/rfc793.txt](https://www.ietf.org/rfc/rfc793.txt)
 Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [https://www.youtube.com/watch?v=UYJP-6mhF6E](https://www.youtube.com/watch?v=UYJP-6mhF6E),[https://www.youtube.com/watch?v=cIHiSR4j3g4](https://www.youtube.com/watch?v=cIHiSR4j3g4)
 
 Wikipedia:(https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
+
+TCP Congestion Control: [https://www.youtube.com/watch?v=luF5MWuw1DY](https://www.youtube.com/watch?v=luF5MWuw1DY)
 
 Checksum: [https://www.tutorialspoint.com/calculation-of-tcp-checksum](https://www.tutorialspoint.com/calculation-of-tcp-checksum), [http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm](http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm)
 
