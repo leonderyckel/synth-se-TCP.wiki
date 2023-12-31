@@ -2,7 +2,7 @@ Léon de Ryckel, 2TL2, 31/12/2023
 
 # Synthèse sur les notions avancées de TCP
 
-## Les mécanismes mis en oeuvre pour garantir la fiabilité de la transmission
+## A) Les mécanismes mis en oeuvre pour garantir la fiabilité de la transmission
 
 Le protocole tcp opère sur la couche de transport et y assure une fiabilité dans la transmission et nous allons voir dans cette première partie de la synthèse les différents mécanismes mis en oeuvre par tcp pour garantir cette fiabilité:
 <img width="1139" alt="Capture d’écran 2023-12-31 à 15 56 17" src="https://github.com/leonderyckel/synth-se-TCP/assets/147375760/9e219e70-5569-49ff-b233-fac51b5ed8ad">
@@ -63,13 +63,25 @@ si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant
 
 ### Contrôle de flux
 
+
+
+## B) Les mécanismes de contrôle de congestion dans TCP
+
+La congestion réseau est donc une réduction de la performance d'un réseau, caractérisée par une diminution de la vitesse de transmission des paquets et des difficultés à les amener à leur destination. Cette dégradation peut se manifester par la perte de paquets ou par un ralentissement de la transmission en raison d'un trafic trop grand ce qui est étroitement lié au mécanismes de retransmission de données expliqué dans la partie 1 ci-dessus. Ces problèmes peuvent à cause d'une bande passante insuffisante pour le nombre d'utilisateurs, ou par des routeurs incapables de gérer efficacement le volume de paquets à acheminer.Pour pallier ces problèmes, plusieurs protocoles ont été développés avec des stratégies visant à minimiser la congestion et à maintenir une communication fluide sur le réseau. Parmi ces protocoles, nous examinerons le TCP (Transmission Control Protocol) et ses méthodes spécifiques pour prévenir et gérer la congestion réseau. On va les détailler chronologiquement et point par point.
+
+### 1) Slow Start
+
+Après le Three-way handshake qui initialise la connexion. Ils vont se mettre d'accord sur la quantité de données qui peuvent être envoyées avant de devoir attendre un accusé de réception (ACK) du destinataire. Ils vont aussi se communiquer la taille maximale d'un segment/paquet (MSS) et en fonction de cette taille, la fenêtre de congestion initiale appellé --> cwnd est égale à 4 si un MSS contient moins ou égale à 1095 octets; 3 si un MSS contient entre 1095 et 2190 octets et 4 si un MSS contient plus de 2190 octets.
+
+
+
 ## Bibliographie et liens utilisés
 
 IEFT: [https://www.ietf.org/rfc/rfc793.txt](https://www.ietf.org/rfc/rfc793.txt)
 
-Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [https://www.youtube.com/watch?v=UYJP-6mhF6E](https://www.youtube.com/watch?v=UYJP-6mhF6E)
+Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [https://www.youtube.com/watch?v=UYJP-6mhF6E](https://www.youtube.com/watch?v=UYJP-6mhF6E),[https://www.youtube.com/watch?v=cIHiSR4j3g4](https://www.youtube.com/watch?v=cIHiSR4j3g4)
 
-Wikipedia: [https://en.wikipedia.org/wiki/Transmission_Control_Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
+Wikipedia:(https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
 
 Checksum: [https://www.tutorialspoint.com/calculation-of-tcp-checksum](https://www.tutorialspoint.com/calculation-of-tcp-checksum), [http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm](http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm)
 
