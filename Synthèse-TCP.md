@@ -45,9 +45,17 @@ Le protocole tcp opère sur la couche de transport et y assure une fiabilité da
 
 
 ### Checksum
+
+-Le checksum est une partie cruciale de l'en-tête TCP qui est utilisée pour vérifier l'intégrité des données dans chaque segment TCP.
+
+
 ### Retransmission des données
 ### Contrôle de flux
 
 ## Bibliographie et liens utilisés
 
 Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [https://www.youtube.com/watch?v=UYJP-6mhF6E](https://www.youtube.com/watch?v=UYJP-6mhF6E)
+
+Wikipedia: [https://en.wikipedia.org/wiki/Transmission_Control_Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
+
+Checksum: [https://www.tutorialspoint.com/calculation-of-tcp-checksum](https://www.tutorialspoint.com/calculation-of-tcp-checksum)
