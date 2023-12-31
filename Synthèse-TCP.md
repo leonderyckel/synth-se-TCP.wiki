@@ -19,7 +19,8 @@ Comme nous le savons probablement déjà, le protocole tcp opère sur la couche 
 
 -On va analyser cela avec un exemple concret, dans cette trace wireshark d'une requête d'une page http qui se déroule avec le protocole tcp. On peut voir que le client envoie un paquet avec le flag SYN activé pour commencer la connexion. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le serveur est 192.168.0.4 et le client 192.168.0.19
 
-1) établissement de la connexion
+1) Etablissement de la connexion
+
 -Le serveur répond avec un paquet avec les flags SYN et ACK. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le Ack est présent et égale à la valeur du prochain segment qu'il attends donc le 1.
 
 -Le client répond avec un ACK pour le SYN du serveur celui à la valeur 1.
