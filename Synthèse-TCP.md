@@ -10,13 +10,34 @@ Comme nous le savons probablement déjà, le protocole tcp opère sur la couche 
 
 -Dans le cadre d'une transmission de données tcp, la connexion va s'établir via le three way handshake, cela va établir une connexion fiable entre les deux hôtes. L'émetteur va envoyer un segment tcp avec un flag syn qui signifie qu'il veut initier la connexion.Ce premier paquet contient un numéro de séquence initial choisi par l'hôte initiateur pas forcément 1 ou 0. Le récepteur va répondre avec un ACK que je vais expliquer un peu plus tard mais qui est en quelque sorte un accusé de réception ainsi qu'avec un flag syn qui indique qu'il accepte aussi d'établir la connexion car des données s'échange dans les deux sens en tcp. Ensuite la 3 ème étape pour initialiser la connexion est le récepteur qui envoie à son tour un segment ACK pour confirmer la réception du segment SYN-ACK du récepteur.
 
--Chaque octet est numéroté séquentiellement, cela permet que dans le cas ou les segments n'arriveraient pas dans le bon ordre, le récepteur peut les réorganiser et aussi de voir si il y a des données manquantes. Lorsqu'un paquet est créé, un numéro de séquence est attribué à son premier octet et cela implique une numérotation séquentielle de tous les octets suivants dans ce paquet. Ce numéro est inclus dans l'en-tête du paquet et lorsqu'un segment arrive au destinataire, le numéro de séquence du premier octet est utilisé pour s'assurer que le segment s'insère correctement dans l'ordre global des données.Les accusés de réception envoyés par le destinataire contiennent le numéro de séquence du prochain octet attendu. Voici un exemple concret Cela si un segment avec un numéro de séquence de départ est de 100 et que ce segment contient 10 octets, l'ACK retourné par le récepteur indiquera le numéro de séquence 110, car c'est le prochain octet attendu. 
+-Chaque séquence est numéroté avec le numéro du premier octet de cette séquence et donc chaque octet est numéroté séquentiellement, cela permet que dans le cas ou les segments n'arriveraient pas dans le bon ordre que le récepteur puisse les réorganiser et aussi voir si il y a des données manquantes. Lorsqu'un paquet est créé, un numéro de séquence est attribué à son premier octet et cela implique une numérotation séquentielle de tous les octets suivants dans ce paquet. Ce numéro est inclus dans l'en-tête du paquet et lorsqu'un segment arrive au destinataire, le numéro de séquence du premier octet est utilisé pour s'assurer que le segment s'insère correctement dans l'ordre global des données.Les accusés de réception envoyés par le destinataire contiennent le numéro de séquence du prochain octet attendu. Voici un exemple concret. Si un segment avec un numéro de séquence de départ est de 100 et que ce segment contient 10 octets, l'ACK retourné par le récepteur indiquera le numéro de séquence 110, car c'est le prochain octet attendu. 
 
--L'ACK est en quelque sorte un accusé de récéption qui indique que le segment d'octets précédant a bien été reçu et indique le numéro de séquence du prochain octet attendu. Si l'expéditeur ne reçoit pas d'ACK pour un certain numéro de séquence dans un certains délai, il suppose que les octets ont été perdus et les retransmet. Avec la numérotation cela permetque même si des données sont perdues ou arrivent dans le désordre, elles peuvent être retransmises et correctement reçues.
+-L'ACK est en quelque sorte un accusé de réception qui indique que le segment d'octets précédant a bien été reçu et indique le numéro de séquence du prochain octet attendu. Si l'expéditeur ne reçoit pas d'ACK pour un certain numéro de séquence dans un certains délai, il suppose que les octets ont été perdus et les retransmet. Avec la numérotation cela permet que même si des données sont perdues ou arrivent dans le désordre, elles peuvent être retransmises et correctement reçues.
 
 <img width="1370" alt="Capture d’écran 2023-12-31 à 14 14 36" src="https://github.com/leonderyckel/synth-se-TCP/assets/147375760/4a7b6250-372c-49a1-b005-df9cb27d4eee">
 
 
+-On va analyser cela avec un exemple concret, dans cette trace wireshark d'une requête d'une page http qui se déroule avec le protocole tcp. On peut voir que le client envoie un paquet avec le flag SYN activé pour commencer la connexion. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le serveur est 192.168.0.4 et le client 192.168.0.19
+
+1) établissement de la connexion
+-Le serveur répond avec un paquet avec les flags SYN et ACK. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le Ack est présent et égale à la valeur du prochain segment qu'il attends donc le 1.
+
+-Le client répond avec un ACK pour le SYN du serveur celui à la valeur 1.
+
+2) Pendant la transmission
+
+! Delayed Acknowledgement: Les destinataires TCP n'acquittent pas toujours chaque paquet individuellement. Dans le cas-ci plusieurs paquets sont envoyés avec des numéros de séquence qui augmentent, mais le numéro Ack ne change pas ce qui est le cas ici
+
+-On voit du coté serveur que les numéros de séquence augmente à chaque flux de données ce qui est normal mais on voit que l'ack donc le numéro du premier octet qu'il attend lors du prochain flux coté client ne bouge pas et cela est au delayed Acknowledgement expliqué ci-dessus.
+
+-Coté client celui-ci renvoie tous les ACK qui augmente pour confirmer l'arrivé de tous les flux coté serveur. Néanmoins lui n'envoie plus de données à ce moment là et donc son seq reste le meme.
+
+3) Fin de la transmission
+
+-On peut voir que le serveur envoie un segment avec le flag FIN activé, ce qui signifie qu'il n'a plus de données à envoyer. Le numéro de séquence (Seq) de ce segment suit le dernier octet de données envoyé dans le flux et donc l'ACK du dernier paquet coté client. Le client répond avec un segment ACK. Ce segment ACK ne termine pas la connexion, il reconnaît simplement la réception du FIN du client. L'ACK est le numéro de séquence du FIN du serveur plus un. Après avoir envoyé l'ACK et une fois que le client est également prêt à clôturer la connexion, il envoie son propre segment FIN, avec son propre numéro de séquence. Pour finir, le serveur envoie un ACK pour reconnaître le FIN du client. Cet ACK finalise la clôture de la connexion du côté du client.
+
+
+### Contrôle de flux
 
 ## Bibliographie et liens utilisés
 
