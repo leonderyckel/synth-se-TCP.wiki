@@ -99,6 +99,8 @@ Ces deux mécanismes interviennent après la détection d'une perte de paquet. I
 ![fVsBQ](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/3d1c487e-46c7-4cfd-b4a0-43138add32c1)
 - En voici l'exemple schématique. L'hôte B envoie plusieurs ACKs avec la même valeur (ack=100), qui est le numéro de séquence du segment qu'il s'attend à recevoir après le dernier segment reçu avec succès. Cela indique que l'hôte B a reçu des segments qui suivent celui qui est perdu. Avant même l'expiration du temporisateur associé au segment perdu, l'hôte A retransmet le segment manquant (seq=100 avec 20 octets de données), car il a détecté la perte de paquet à travers les accusés de réception dupliqués.
 
+- Le fast recovery qui intervient après le fast retransmission. Une fois le paquet manquant retransmis, TCP n'attend pas que la fenêtre de congestion se reconstruise à partir de 1 MSS (comme dans Slow Start). cwnd est généralement réduit à ssthresh plus un montant pour chaque segment qui a été confirmé par les ACKs dupliqués.  Lorsqu'un ACK est reçu pour le nouveau segment de données, cela indique que la retransmission a été réussie et que le réseau n'est plus congestionné. Une fois que l'ACK pour le paquet retransmis est reçu et que Fast Recovery est terminé, TCP passe en mode Congestion Avoidance.
+
 
 ## Bibliographie et liens utilisés
 
