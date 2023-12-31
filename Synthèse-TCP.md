@@ -53,7 +53,14 @@ Avant qu'un segment TCP ne soit envoyé, l'émetteur calcule une sorte de résum
 si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant la transmission. Le segment est alors généralement rejeté, et l'émetteur est informé de renvoyer les données.
 ![tcppseudocalc](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/7bbe91f8-a62d-4614-a678-d1e30d3a6672)
 
-### Retransmission des données
+### Retransmission des données perdues
+
+-Le mécanisme de retransmission de données garantit que toutes les données envoyées par l'émetteur arrivent au destinataire. Il utilise les flags ACK et le Timeouts de retransmission pour pouvoir y parvenir.
+
+-La retransmission se produit lorsque des paquets de données sont perdus, ce qui conduit à un aucun ACK pour confirmer l'arrivée des données. Ce manque d'accusé de réception déclenche un timer, qui mène à la retransmission des paquets de données lorsque ce timer est écoulé. Cela peut aussi arriver si l'émetteur reçoit trois ACK dupliqués pour le même paquet (ce qui signifie que le destinataire a reçu des paquets suivant celui qui est supposé perdu), l'émetteur considère cela comme un signe que le paquet a été perdu.
+
+
+
 ### Contrôle de flux
 
 ## Bibliographie et liens utilisés
@@ -63,3 +70,5 @@ Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [http
 Wikipedia: [https://en.wikipedia.org/wiki/Transmission_Control_Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
 
 Checksum: [https://www.tutorialspoint.com/calculation-of-tcp-checksum](https://www.tutorialspoint.com/calculation-of-tcp-checksum), [http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm](http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm)
+
+Retransmission: [https://www.javatpoint.com/tcp-retransmission](https://www.javatpoint.com/tcp-retransmission), [https://www.youtube.com/watch?app=desktop&v=Vvv7s9wWqqc](https://www.youtube.com/watch?app=desktop&v=Vvv7s9wWqqc)
