@@ -52,6 +52,7 @@ Le protocole tcp opère sur la couche de transport et y assure une fiabilité da
 -Déroulement:
 Avant qu'un segment TCP ne soit envoyé, l'émetteur calcule une sorte de résumé des données qu'il contient. Ce résumé est appelé checksum et il l'ajoute au segment TCP qu'il envoie. Lorsque le segment arrive à sa destination, le récepteur calcule à nouveau le checksum pour les données reçues. Celui-ci  est comparé au checksum qui a été envoyé avec les données si les 2 checksums sont égaux tout est bon. Néanmoins, 
 si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant la transmission. Le segment est alors généralement rejeté, et l'émetteur est informé de renvoyer les données.
+![tcppseudocalc](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/7bbe91f8-a62d-4614-a678-d1e30d3a6672)
 
 ### Retransmission des données
 ### Contrôle de flux
@@ -62,4 +63,4 @@ Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [http
 
 Wikipedia: [https://en.wikipedia.org/wiki/Transmission_Control_Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
 
-Checksum: [https://www.tutorialspoint.com/calculation-of-tcp-checksum](https://www.tutorialspoint.com/calculation-of-tcp-checksum)
+Checksum: [https://www.tutorialspoint.com/calculation-of-tcp-checksum](https://www.tutorialspoint.com/calculation-of-tcp-checksum), [http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm](http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm)
