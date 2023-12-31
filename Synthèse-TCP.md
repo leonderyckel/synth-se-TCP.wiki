@@ -15,10 +15,15 @@ Comme nous le savons probablement déjà, le protocole tcp opère sur la couche 
 
 -L'ACK est en quelque sorte un accusé de réception qui indique que le segment d'octets précédant a bien été reçu et indique le numéro de séquence du prochain octet attendu. **Si l'expéditeur ne reçoit pas d'ACK pour un certain numéro de séquence dans un certains délai, il suppose que les octets ont été perdus et les retransmet**. Avec la numérotation cela permet que même si des données sont perdues ou arrivent dans le désordre, elles peuvent être retransmises et correctement reçues.
 
+-Voici un schéma qui détaille bien cela
+<img width="1199" alt="Capture d’écran 2023-12-31 à 16 16 29" src="https://github.com/leonderyckel/synth-se-TCP/assets/147375760/fd8e347c-6898-4f0a-bde4-5af46215cc3b">
+
+-On va maintenant analyser cela avec un exemple concret, dans cette trace wireshark d'une requête d'une page http qui se déroule avec le protocole tcp. On peut voir que le client envoie un paquet avec le flag SYN activé pour commencer la connexion. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le serveur est 192.168.0.4 et le client 192.168.0.19
+
 <img width="1370" alt="Capture d’écran 2023-12-31 à 14 14 36" src="https://github.com/leonderyckel/synth-se-TCP/assets/147375760/4a7b6250-372c-49a1-b005-df9cb27d4eee">
 
 
--On va analyser cela avec un exemple concret, dans cette trace wireshark d'une requête d'une page http qui se déroule avec le protocole tcp. On peut voir que le client envoie un paquet avec le flag SYN activé pour commencer la connexion. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le serveur est 192.168.0.4 et le client 192.168.0.19
+
 
 1) Etablissement de la connexion
 
