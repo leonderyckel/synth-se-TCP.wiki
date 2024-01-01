@@ -58,11 +58,19 @@ si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant
 
 -Le mécanisme de retransmission de données garantit que toutes les données envoyées par l'émetteur arrivent au destinataire. Il utilise les flags ACK et le Timeouts de retransmission pour pouvoir y parvenir.
 
--La retransmission se produit lorsque des paquets de données sont perdus, ce qui conduit à un aucun ACK pour confirmer l'arrivée des données. Ce manque d'accusé de réception déclenche un timer, qui mène à la retransmission des paquets de données lorsque ce timer est écoulé. Cela peut aussi arriver si l'émetteur reçoit trois ACK dupliqués pour le même paquet (ce qui signifie que le destinataire a reçu des paquets suivant celui qui est supposé perdu), l'émetteur considère cela comme un signe que le paquet a été perdu.
+-La retransmission se produit lorsque des paquets de données sont perdus, ce qui conduit à un aucun ACK pour confirmer l'arrivée des données. Ce manque d'accusé de réception déclenche un timer, qui mène à la retransmission des paquets de données lorsque ce timer est écoulé. Cela peut aussi arriver si l'émetteur reçoit trois ACK dupliqués pour le même paquet (ce qui signifie que le destinataire a reçu des paquets suivant celui qui est supposé perdu), l'émetteur considère cela comme un signe que le paquet a été perdu cela s'appelle le fast retransmit que je vais plus developper dans la deuxieme partie de la synthèse.
 
 
 
 ### Contrôle de flux
+
+Le controle de flux vise à éviter la surcharge du récepteur en adaptant le débit de l'émetteur à la capacité actuelle du récepteur. Différentes méthodes sont employé en tcp pour contrôler le flux et éviter une surcharge des données.
+
+-Le récepteur va lui transmettre sa **receive window** ce qui va déterminer la **send window** de l'émetteur donc le nombre de paquets (ou plus précisément, le nombre d'octets) que l'émetteur peut envoyer avant de devoir attendre un  ACK du récepteur.  La taille de la fenêtre de réception peut changer au cours de la connexion, en fonction de l'espace disponible dans le tampon du récepteur. L'émetteur ne doit pas envoyer plus de données que la taille de la fenêtre de réception du récepteur à tout moment. Si la receive window est pleine (c'est-à-dire, l'émetteur a envoyé des données remplissant la fenêtre, mais n'a pas encore reçu d'ACK), l'émetteur doit arrêter d'envoyer des données et attendre que la fenêtre se libère. Pour optimiser la transmission, le récepteur peut envoyer des ACKs pour des segments spécifiques, permettant à l'émetteur de comprendre quelles parties du flux ont été reçues avec succès et quelles parties peuvent nécessiter une retransmission. TCP utilise une technique appelée sliding window qui permet à receive window de se déplacer au fur et à mesure que les données ont été confirmé par un ACK. Cela signifie que pour chaque segment de données reçu et ou un ACk a été envoyé à l'émetteur , la fenêtre se "déplace" pour accepter de nouveaux segments.
+
+![1_KvfIrP_Iwq40uVdRZYGnQg](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/4ebdc29b-1ee2-4566-855c-f76ece24bd48)
+
+On peut voir dans ce schéma que L'émetteur ne peut pas envoyer de données au-delà de la "fenêtre utilisable" pour s'assurer que le récepteur peut gérer le flux de données. À mesure que les données sont acquittées, la fenêtre d'envoi "glisse" vers l'avant, permettant l'envoi de segments supplémentaires. Cela assure que l'émetteur adapte son envoi en fonction de la capacité de traitement du récepteur et des conditions du réseau,
 
 
 
