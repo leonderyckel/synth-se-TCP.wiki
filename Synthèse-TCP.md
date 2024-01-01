@@ -71,9 +71,10 @@ Le controle de flux vise à éviter la surcharge du récepteur en adaptant le d�
 
 ![1_KvfIrP_Iwq40uVdRZYGnQg](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/4ebdc29b-1ee2-4566-855c-f76ece24bd48)
 
-On peut voir dans ce schéma que L'émetteur ne peut pas envoyer de données au-delà de la "fenêtre utilisable" pour s'assurer que le récepteur peut gérer le flux de données. À mesure que les données sont acquittées, la fenêtre d'envoi "glisse" vers l'avant, permettant l'envoi de segments supplémentaires. Cela assure que l'émetteur adapte son envoi en fonction de la capacité de traitement du récepteur et des conditions du réseau,
+On peut voir dans ce schéma que L'émetteur ne peut pas envoyer de données au-delà de la "fenêtre utilisable" pour s'assurer que le récepteur peut gérer le flux de données. À mesure que les données sont acquittées, la fenêtre d'envoi "glisse" vers l'avant, permettant l'envoi de segments supplémentaires. Cela assure que l'émetteur adapte son envoi en fonction de la capacité de traitement du récepteur.
 
-
+### Controle de congestion
+Voir : deuxième partie de la synthèse mais le controle de congestion est aussi un mécanisme qui permet à tcp de fournir cette fiablité.
 
 ## B) Les mécanismes de contrôle de congestion dans TCP
 
