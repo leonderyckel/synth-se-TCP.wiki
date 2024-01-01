@@ -76,6 +76,10 @@ On peut voir dans ce schéma que L'émetteur ne peut pas envoyer de données au-
 ### Controle de congestion
 Voir : deuxième partie de la synthèse mais le controle de congestion est aussi un mécanisme qui permet à tcp de fournir cette fiablité.
 
+### Sécurité
+
+Bien que TCP seul ne sécurise pas les données, les protocoles de sécurité comme TLS/SSL, SSH, et les services VPN, ainsi que des outils de réseau comme les pare-feu et les systèmes IDS/IPS, travaillent au-dessus de TCP pour fournir une transmission de données sécurisée. Ils garantissent que les données sensibles restent confidentielles pendant leur transport à travers des réseaux potentiellement non sécurisés.
+
 ## B) Les mécanismes de contrôle de congestion dans TCP
 
 La congestion réseau est donc une réduction de la performance d'un réseau, caractérisée par une diminution de la vitesse de transmission des paquets et des difficultés à les amener à leur destination. Cette dégradation peut se manifester par la perte de paquets ou par un ralentissement de la transmission en raison d'un trafic trop grand ce qui est étroitement lié au mécanismes de retransmission de données expliqué dans la partie 1 ci-dessus. Ces problèmes peuvent à cause d'une bande passante insuffisante pour le nombre d'utilisateurs, ou par des routeurs incapables de gérer efficacement le volume de paquets à acheminer.Pour pallier ces problèmes, plusieurs protocoles ont été développés avec des stratégies visant à minimiser la congestion et à maintenir une communication fluide sur le réseau. Parmi ces protocoles, nous examinerons le TCP (Transmission Control Protocol) et ses méthodes spécifiques pour prévenir et gérer la congestion réseau. On va les détailler chronologiquement et point par point.
