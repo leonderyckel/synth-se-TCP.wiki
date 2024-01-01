@@ -55,11 +55,13 @@ si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant
 
 ![tcppseudocalc](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/7bbe91f8-a62d-4614-a678-d1e30d3a6672)
 
-### Retransmission des données perdues
+### Retransmission des données perdues SACK
 
 - Le mécanisme de retransmission de données garantit que toutes les données envoyées par l'émetteur arrivent au destinataire. Il utilise les flags ACK et le Timeouts de retransmission pour pouvoir y parvenir.
 
 - La retransmission se produit lorsque des paquets de données sont perdus, ce qui conduit à un aucun ACK pour confirmer l'arrivée des données. Ce manque d'accusé de réception déclenche un timer, qui mène à la retransmission des paquets de données lorsque ce timer est écoulé. Cela peut aussi arriver si l'émetteur reçoit trois ACK dupliqués pour le même paquet (ce qui signifie que le destinataire a reçu des paquets suivant celui qui est supposé perdu), l'émetteur considère cela comme un signe que le paquet a été perdu cela s'appelle le fast retransmit que je vais plus developper dans la deuxieme partie de la synthèse.
+
+- Tcp peut aussi utiliser l'option SACK pour optimiser la retransmission des paquets perdus. Quand des paquets sont perdus dans une série de transmissions, SACK permet au récepteur d'indiquer à l'expéditeur exactement quels paquets spécifiques ont été reçus. Cette méthode améliore l'efficacité de la retransmission en réduisant le nombre de paquets qui doivent être renvoyés, surtout dans des situations où les pertes de paquets sont dispersées ou non consécutives. Cela évite de renvoyer une séquence entière de paquets lorsque seuls quelques-uns ont été perdu.
 
 
 
