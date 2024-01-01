@@ -127,12 +127,13 @@ L'interaction entre la sécurité des données et le contrôle de congestion est
 
 IEFT: [https://www.ietf.org/rfc/rfc793.txt](https://www.ietf.org/rfc/rfc793.txt)
 
-Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [https://www.youtube.com/watch?v=UYJP-6mhF6E](https://www.youtube.com/watch?v=UYJP-6mhF6E),[https://www.youtube.com/watch?v=cIHiSR4j3g4](https://www.youtube.com/watch?v=cIHiSR4j3g4)
+- Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [https://www.youtube.com/watch?v=UYJP-6mhF6E(https://www.youtube.com/watch?v=UYJP-6mhF6E)
+- Jim Kurose:[https://www.youtube.com/watch?v=cIHiSR4j3g4](https://www.youtube.com/watch?v=cIHiSR4j3g4)
 
-Wikipedia:(https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
+- Wikipedia:(https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
 
-TCP Congestion Control: [https://www.youtube.com/watch?v=luF5MWuw1DY](https://www.youtube.com/watch?v=luF5MWuw1DY)
+- TCP Congestion Control: [https://www.youtube.com/watch?v=luF5MWuw1DY](https://www.youtube.com/watch?v=luF5MWuw1DY)
 
-Checksum: [https://www.tutorialspoint.com/calculation-of-tcp-checksum](https://www.tutorialspoint.com/calculation-of-tcp-checksum), [http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm](http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm)
+- Checksum: [https://www.tutorialspoint.com/calculation-of-tcp-checksum](https://www.tutorialspoint.com/calculation-of-tcp-checksum), [http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm](http://www.tcpipguide.com/free/t_TCPChecksumCalculationandtheTCPPseudoHeader-2.htm)
 
-Retransmission: [https://www.javatpoint.com/tcp-retransmission](https://www.javatpoint.com/tcp-retransmission), [https://www.youtube.com/watch?app=desktop&v=Vvv7s9wWqqc](https://www.youtube.com/watch?app=desktop&v=Vvv7s9wWqqc)
+- Retransmission: [https://www.javatpoint.com/tcp-retransmission](https://www.javatpoint.com/tcp-retransmission), [https://www.youtube.com/watch?app=desktop&v=Vvv7s9wWqqc](https://www.youtube.com/watch?app=desktop&v=Vvv7s9wWqqc)
