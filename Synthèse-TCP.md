@@ -34,7 +34,7 @@ Le protocole tcp opère sur la couche de transport et y assure une fiabilité da
 
 2) Pendant la transmission
 
-! Delayed Acknowledgement: Les destinataires TCP n'acquittent pas toujours chaque paquet individuellement. Dans le cas-ci plusieurs paquets sont envoyés avec des numéros de séquence qui augmentent, mais le numéro Ack ne change pas ce qui est le cas ici
+! Delayed Acknowledgement: Les destinataires TCP n'acquittent pas toujours chaque paquet individuellement. Dans le cas-ci plusieurs paquets sont envoyés avec des numéros de séquence qui augmentent, mais le numéro Ack ne change pas ce qui est le cas ici car l'émetteur peut envoyer plusieurs paquets avant d'attendre de recevoir un ack pour ceux-ci (ce point est detaillé plus tard avec la receive window etc) 
 
 - On voit du coté serveur que les numéros de séquence augmente à chaque flux de données ce qui est normal mais on voit que l'ack donc le numéro du premier octet qu'il attend lors du prochain flux coté client ne bouge pas et cela est au delayed Acknowledgement expliqué ci-dessus.
 
