@@ -115,6 +115,10 @@ Ces deux mécanismes interviennent après la détection d'une perte de paquet. I
 
 - Le fast recovery qui intervient après le fast retransmission. Une fois le paquet manquant retransmis, TCP n'attend pas que la fenêtre de congestion se reconstruise à partir de 1 MSS (comme dans Slow Start). cwnd est généralement réduit à ssthresh plus un montant pour chaque segment qui a été confirmé par les ACKs dupliqués.  Lorsqu'un ACK est reçu pour le nouveau segment de données, cela indique que la retransmission a été réussie et que le réseau n'est plus congestionné. Une fois que l'ACK pour le paquet retransmis est reçu et que Fast Recovery est terminé, TCP passe en mode Congestion Avoidance.
 
+### Sécurité et Contrôle de Congestion 
+
+L'interaction entre la sécurité des données et le contrôle de congestion est un aspect souvent sous estimé mais importante dans la performance des réseaux TCP. La sécurité des données dans les transmissions TCP est généralement assurée par des protocoles de chiffrement comme TLS ou d'autres comme expliqué ci-dessus. Mais Le chiffrement augmente la taille des paquets pour plusieurs raisons. Par exemple Les protocoles de chiffrement ajoutent des en-têtes et des pieds de page aux paquets pour transporter les informations nécessaires.Pour gérer l'impact de la sécurité sur la congestion, TCP et les protocoles de sécurité utilisent différentes stratégies : Les protocoles de sécurité ajustent la taille des données envoyées pour éviter les problèmes de transmission. Les algorithmes modernes aident à gérer le trafic sur le réseau, adaptant l'envoi de données pour éviter les embouteillages. De plus, ils s'assurent que les données importantes sont renvoyées en priorité en cas de problème --> SACK (selective ack qui permet donc d'assurer la retransmission des données prioritaires). En résumé, la sécurité des données est cruciale, mais elle doit être gérée pour ne pas ralentir les échanges.
+
 
 ## Bibliographie et liens utilisés
 
