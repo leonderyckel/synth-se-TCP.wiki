@@ -55,14 +55,15 @@ si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant
 
 ![tcppseudocalc](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/7bbe91f8-a62d-4614-a678-d1e30d3a6672)
 
-### Retransmission des données perdues SACK
+### Retransmission des données perdues et SACK
 
 - Le mécanisme de retransmission de données garantit que toutes les données envoyées par l'émetteur arrivent au destinataire. Il utilise les flags ACK et le Timeouts de retransmission pour pouvoir y parvenir.
 
 - La retransmission se produit lorsque des paquets de données sont perdus, ce qui conduit à un aucun ACK pour confirmer l'arrivée des données. Ce manque d'accusé de réception déclenche un timer, qui mène à la retransmission des paquets de données lorsque ce timer est écoulé. Cela peut aussi arriver si l'émetteur reçoit trois ACK dupliqués pour le même paquet (ce qui signifie que le destinataire a reçu des paquets suivant celui qui est supposé perdu), l'émetteur considère cela comme un signe que le paquet a été perdu cela s'appelle le fast retransmit que je vais plus developper dans la deuxieme partie de la synthèse.
 
-- Tcp peut aussi utiliser l'option SACK pour optimiser la retransmission des paquets perdus. Quand des paquets sont perdus dans une série de transmissions, SACK permet au récepteur d'indiquer à l'expéditeur exactement quels paquets spécifiques ont été reçus. Cette méthode améliore l'efficacité de la retransmission en réduisant le nombre de paquets qui doivent être renvoyés, surtout dans des situations où les pertes de paquets sont dispersées ou non consécutives. Cela évite de renvoyer une séquence entière de paquets lorsque seuls quelques-uns ont été perdu.
-
+- Tcp peut aussi utiliser l'option SACK pour optimiser le renvoie des paquets perdus. Quand des paquets sont perdus pendant une série de transmissions, SACK permet au récepteur d'indiquer à l'expéditeur exactement quels paquets spécifiques ont été reçu. Cette méthode améliore l'efficacité de la retransmission en réduisant le nombre de paquets qui doivent être renvoyés, surtout dans des situations où les pertes de paquets sont dispersées ou non consécutives. Cela évite de renvoyer une séquence entière de paquets lorsque seuls quelques-uns ont été perdu. SACK aide à gérer la congestion en permettant une récupération plus rapide et plus précise après la perte de paquets --> je parle de cette congestion et récupération dans la deuxième partie de la synthèse.
+![Sack](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/a152a922-325e-4586-9a30-3d766c6d39c3)
+- Pour bien comprendre le fonctionnement du SACK voici un shcéma. Le récepteur confirme la réception du premier paquet avec "ACK-1", indiquant qu'il a reçu le paquet numéro 0 et s'attend à recevoir le paquet numéro 1 ensuite. Cependant, le paquet 1 est perdu, et le récepteur reçoit ensuite le paquet numéro 2. Le récepteur envoie "ACK-1, SACK 2-3" pour indiquer qu'il a reçu le paquet numéro 2 (et attend toujours le paquet 1). Le "SACK 2-3" ne signifie pas que le paquet 3 a été reçu, il signifie que le paquet numéro 2 a été reçu. La notation "2-3" indique que le récepteur a reçu tous les paquets jusqu'au numéro 3, exclus. Le paquet numéro 3 n'est pas inclus dans ce qu'il a reçu. En utilisant les informations SACK, l'émetteur sait quels paquets ont été reçus et lesquels doivent être retransmis.Même si d'autres paquets arrivent (comme les numéros 4, 5 et 6), le récepteur continue de signaler qu'il attend le paquet numéro 1. Une fois que l'émetteur reçoit cette information, il sait qu'il doit retransmettre uniquement les paquets manquants au lieu de tous les paquets après le premier manquant, rendant ainsi le processus de retransmission plus efficace.
 
 
 ### Contrôle de flux
