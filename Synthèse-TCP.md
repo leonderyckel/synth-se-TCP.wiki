@@ -125,7 +125,7 @@ L'interaction entre la sécurité des données et le contrôle de congestion est
 
 ## Bibliographie et liens utilisés
 
-IEFT: [https://www.ietf.org/rfc/rfc793.txt](https://www.ietf.org/rfc/rfc793.txt)
+- IEFT: [https://www.ietf.org/rfc/rfc793.txt](https://www.ietf.org/rfc/rfc793.txt)
 
 - Jim Kurose: 3.5-1 TCP Reliability, Flow Control, and Connection Management [https://www.youtube.com/watch?v=UYJP-6mhF6E(https://www.youtube.com/watch?v=UYJP-6mhF6E)
 - Jim Kurose:[https://www.youtube.com/watch?v=cIHiSR4j3g4](https://www.youtube.com/watch?v=cIHiSR4j3g4)
