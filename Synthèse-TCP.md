@@ -7,7 +7,8 @@ Léon de Ryckel, 2TL2, 31/12/2023
 Le protocole tcp opère sur la couche de transport et y assure une fiabilité dans la transmission et nous allons voir dans cette première partie de la synthèse les différents mécanismes mis en oeuvre par tcp pour garantir cette fiabilité:
 <img width="1139" alt="Capture d’écran 2023-12-31 à 15 56 17" src="https://github.com/leonderyckel/synth-se-TCP/assets/147375760/9e219e70-5569-49ff-b233-fac51b5ed8ad">
 <br> Voici la structure d'un segment tcp. Nous allons donc nous baser la dessus pour voir tous les mécanismes qui y sont mis en oeuvre.
-### Numérotation des séquences, SYN et ACK
+
+### Numérotation des séquences, SYN, ACK et FIN
 
 -Dans le cadre d'une transmission de données tcp, la connexion va s'établir via le three way handshake, cela va établir une connexion fiable entre les deux hôtes. L'émetteur va envoyer un segment tcp avec un flag syn qui signifie qu'il veut initier la connexion.Ce premier paquet contient un numéro de séquence initial choisi par l'hôte initiateur pas forcément 1 ou 0. Le récepteur va répondre avec un ACK que je vais expliquer un peu plus tard mais qui est en quelque sorte un accusé de réception ainsi qu'avec un flag syn qui indique qu'il accepte aussi d'établir la connexion car des données s'échange dans les deux sens en tcp. Ensuite la 3 ème étape pour initialiser la connexion est le récepteur qui envoie à son tour un segment ACK pour confirmer la réception du segment SYN-ACK du récepteur.
 
