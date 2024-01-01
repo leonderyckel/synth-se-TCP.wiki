@@ -10,16 +10,16 @@ Le protocole tcp opère sur la couche de transport et y assure une fiabilité da
 
 ### Numérotation des séquences, SYN, ACK et FIN
 
--Dans le cadre d'une transmission de données tcp, la connexion va s'établir via le three way handshake, cela va établir une connexion fiable entre les deux hôtes. L'émetteur va envoyer un segment tcp avec un flag syn qui signifie qu'il veut initier la connexion.Ce premier paquet contient un numéro de séquence initial choisi par l'hôte initiateur pas forcément 1 ou 0. Le récepteur va répondre avec un ACK que je vais expliquer un peu plus tard mais qui est en quelque sorte un accusé de réception ainsi qu'avec un flag syn qui indique qu'il accepte aussi d'établir la connexion car des données s'échange dans les deux sens en tcp. Ensuite la 3 ème étape pour initialiser la connexion est le récepteur qui envoie à son tour un segment ACK pour confirmer la réception du segment SYN-ACK du récepteur.
+- Dans le cadre d'une transmission de données tcp, la connexion va s'établir via le three way handshake, cela va établir une connexion fiable entre les deux hôtes. L'émetteur va envoyer un segment tcp avec un flag syn qui signifie qu'il veut initier la connexion.Ce premier paquet contient un numéro de séquence initial choisi par l'hôte initiateur pas forcément 1 ou 0. Le récepteur va répondre avec un ACK que je vais expliquer un peu plus tard mais qui est en quelque sorte un accusé de réception ainsi qu'avec un flag syn qui indique qu'il accepte aussi d'établir la connexion car des données s'échange dans les deux sens en tcp. Ensuite la 3 ème étape pour initialiser la connexion est le récepteur qui envoie à son tour un segment ACK pour confirmer la réception du segment SYN-ACK du récepteur.
 
--Chaque séquence est numéroté avec le numéro du premier octet de cette séquence et donc chaque octet est numéroté séquentiellement, cela permet que dans le cas ou les segments n'arriveraient pas dans le bon ordre que le récepteur puisse les réorganiser et aussi voir si il y a des données manquantes. Lorsqu'un paquet est créé, un numéro de séquence est attribué à son premier octet et cela implique une numérotation séquentielle de tous les octets suivants dans ce paquet. Ce numéro est inclus dans l'en-tête du paquet et lorsqu'un segment arrive au destinataire, le numéro de séquence du premier octet est utilisé pour s'assurer que le segment s'insère correctement dans l'ordre global des données.Les accusés de réception envoyés par le destinataire contiennent le numéro de séquence du prochain octet attendu. Voici un exemple concret. Si un segment avec un numéro de séquence de départ est de 100 et que ce segment contient 10 octets, l'ACK retourné par le récepteur indiquera le numéro de séquence 110, car c'est le prochain octet attendu. 
+- Chaque séquence est numéroté avec le numéro du premier octet de cette séquence et donc chaque octet est numéroté séquentiellement, cela permet que dans le cas ou les segments n'arriveraient pas dans le bon ordre que le récepteur puisse les réorganiser et aussi voir si il y a des données manquantes. Lorsqu'un paquet est créé, un numéro de séquence est attribué à son premier octet et cela implique une numérotation séquentielle de tous les octets suivants dans ce paquet. Ce numéro est inclus dans l'en-tête du paquet et lorsqu'un segment arrive au destinataire, le numéro de séquence du premier octet est utilisé pour s'assurer que le segment s'insère correctement dans l'ordre global des données.Les accusés de réception envoyés par le destinataire contiennent le numéro de séquence du prochain octet attendu. Voici un exemple concret. Si un segment avec un numéro de séquence de départ est de 100 et que ce segment contient 10 octets, l'ACK retourné par le récepteur indiquera le numéro de séquence 110, car c'est le prochain octet attendu. 
 
--L'ACK est en quelque sorte un accusé de réception qui indique que le segment d'octets précédant a bien été reçu et indique le numéro de séquence du prochain octet attendu. **Si l'expéditeur ne reçoit pas d'ACK pour un certain numéro de séquence dans un certains délai, il suppose que les octets ont été perdus et les retransmet**. Avec la numérotation cela permet que même si des données sont perdues ou arrivent dans le désordre, elles peuvent être retransmises et correctement reçues.
+- L'ACK est en quelque sorte un accusé de réception qui indique que le segment d'octets précédant a bien été reçu et indique le numéro de séquence du prochain octet attendu. **Si l'expéditeur ne reçoit pas d'ACK pour un certain numéro de séquence dans un certains délai, il suppose que les octets ont été perdus et les retransmet**. Avec la numérotation cela permet que même si des données sont perdues ou arrivent dans le désordre, elles peuvent être retransmises et correctement reçues.
 
--Voici un schéma qui détaille bien cela
+- Voici un schéma qui détaille bien cela
 <img width="1199" alt="Capture d’écran 2023-12-31 à 16 16 29" src="https://github.com/leonderyckel/synth-se-TCP/assets/147375760/fd8e347c-6898-4f0a-bde4-5af46215cc3b">
 
--On va maintenant analyser cela avec un exemple concret, dans cette trace wireshark d'une requête d'une page http qui se déroule avec le protocole tcp. On peut voir que le client envoie un paquet avec le flag SYN activé pour commencer la connexion. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le serveur est 192.168.0.4 et le client 192.168.0.19
+- On va maintenant analyser cela avec un exemple concret, dans cette trace wireshark d'une requête d'une page http qui se déroule avec le protocole tcp. On peut voir que le client envoie un paquet avec le flag SYN activé pour commencer la connexion. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le serveur est 192.168.0.4 et le client 192.168.0.19
 
 <img width="1370" alt="Capture d’écran 2023-12-31 à 14 14 36" src="https://github.com/leonderyckel/synth-se-TCP/assets/147375760/4a7b6250-372c-49a1-b005-df9cb27d4eee">
 
@@ -28,28 +28,28 @@ Le protocole tcp opère sur la couche de transport et y assure une fiabilité da
 
 1) Etablissement de la connexion
 
--Le serveur répond avec un paquet avec les flags SYN et ACK. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le Ack est présent et égale à la valeur du prochain segment qu'il attends donc le 1.
+- Le serveur répond avec un paquet avec les flags SYN et ACK. Le Seq = 0 ce qui veut donc dire que ce premier segment tcp commence avec l'octet numéro 0. Le Ack est présent et égale à la valeur du prochain segment qu'il attends donc le 1.
 
--Le client répond avec un ACK pour le SYN du serveur celui à la valeur 1.
+- Le client répond avec un ACK pour le SYN du serveur celui à la valeur 1.
 
 2) Pendant la transmission
 
 ! Delayed Acknowledgement: Les destinataires TCP n'acquittent pas toujours chaque paquet individuellement. Dans le cas-ci plusieurs paquets sont envoyés avec des numéros de séquence qui augmentent, mais le numéro Ack ne change pas ce qui est le cas ici
 
--On voit du coté serveur que les numéros de séquence augmente à chaque flux de données ce qui est normal mais on voit que l'ack donc le numéro du premier octet qu'il attend lors du prochain flux coté client ne bouge pas et cela est au delayed Acknowledgement expliqué ci-dessus.
+- On voit du coté serveur que les numéros de séquence augmente à chaque flux de données ce qui est normal mais on voit que l'ack donc le numéro du premier octet qu'il attend lors du prochain flux coté client ne bouge pas et cela est au delayed Acknowledgement expliqué ci-dessus.
 
--Coté client celui-ci renvoie tous les ACK qui augmente pour confirmer l'arrivé de tous les flux coté serveur. Néanmoins lui n'envoie plus de données à ce moment là et donc son seq reste le meme.
+- Coté client celui-ci renvoie tous les ACK qui augmente pour confirmer l'arrivé de tous les flux coté serveur. Néanmoins lui n'envoie plus de données à ce moment là et donc son seq reste le meme.
 
 3) Fin de la transmission
 
--On peut voir que le serveur envoie un segment avec le flag FIN activé, ce qui signifie qu'il n'a plus de données à envoyer. Le numéro de séquence (Seq) de ce segment suit le dernier octet de données envoyé dans le flux et donc l'ACK du dernier paquet coté client. Le client répond avec un segment ACK. Ce segment ACK ne termine pas la connexion, il reconnaît simplement la réception du FIN du client. L'ACK est le numéro de séquence du FIN du serveur plus un. Après avoir envoyé l'ACK et une fois que le client est également prêt à clôturer la connexion, il envoie son propre segment FIN, avec son propre numéro de séquence. Pour finir, le serveur envoie un ACK pour reconnaître le FIN du client. Cet ACK finalise la clôture de la connexion du côté du client.
+- On peut voir que le serveur envoie un segment avec le flag FIN activé, ce qui signifie qu'il n'a plus de données à envoyer. Le numéro de séquence (Seq) de ce segment suit le dernier octet de données envoyé dans le flux et donc l'ACK du dernier paquet coté client. Le client répond avec un segment ACK. Ce segment ACK ne termine pas la connexion, il reconnaît simplement la réception du FIN du client. L'ACK est le numéro de séquence du FIN du serveur plus un. Après avoir envoyé l'ACK et une fois que le client est également prêt à clôturer la connexion, il envoie son propre segment FIN, avec son propre numéro de séquence. Pour finir, le serveur envoie un ACK pour reconnaître le FIN du client. Cet ACK finalise la clôture de la connexion du côté du client.
 
 
 ### Checksum
 
--Le checksum est une partie cruciale de l'en-tête TCP qui est utilisée pour vérifier l'intégrité des données dans chaque segment TCP et si ces données n'ont pas été endommagées ou modifiées lors du transfert. Le checksum est calculé en prenant la valeur binaire de tous l'header TCP avec les données ainsi que le pseudo-header comme ce qui est indiqué dans le shcéma ci-dessous.
+- Le checksum est une partie cruciale de l'en-tête TCP qui est utilisée pour vérifier l'intégrité des données dans chaque segment TCP et si ces données n'ont pas été endommagées ou modifiées lors du transfert. Le checksum est calculé en prenant la valeur binaire de tous l'header TCP avec les données ainsi que le pseudo-header comme ce qui est indiqué dans le shcéma ci-dessous.
  
--Déroulement:
+- Déroulement:
 Avant qu'un segment TCP ne soit envoyé, l'émetteur calcule une sorte de résumé des données qu'il contient. Ce résumé est appelé checksum et il l'ajoute au segment TCP qu'il envoie. Lorsque le segment arrive à sa destination, le récepteur calcule à nouveau le checksum pour les données reçues. Celui-ci  est comparé au checksum qui a été envoyé avec les données si les 2 checksums sont égaux tout est bon. Néanmoins, 
 si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant la transmission. Le segment est alors généralement rejeté, et l'émetteur est informé de renvoyer les données.
 
@@ -57,9 +57,9 @@ si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant
 
 ### Retransmission des données perdues
 
--Le mécanisme de retransmission de données garantit que toutes les données envoyées par l'émetteur arrivent au destinataire. Il utilise les flags ACK et le Timeouts de retransmission pour pouvoir y parvenir.
+- Le mécanisme de retransmission de données garantit que toutes les données envoyées par l'émetteur arrivent au destinataire. Il utilise les flags ACK et le Timeouts de retransmission pour pouvoir y parvenir.
 
--La retransmission se produit lorsque des paquets de données sont perdus, ce qui conduit à un aucun ACK pour confirmer l'arrivée des données. Ce manque d'accusé de réception déclenche un timer, qui mène à la retransmission des paquets de données lorsque ce timer est écoulé. Cela peut aussi arriver si l'émetteur reçoit trois ACK dupliqués pour le même paquet (ce qui signifie que le destinataire a reçu des paquets suivant celui qui est supposé perdu), l'émetteur considère cela comme un signe que le paquet a été perdu cela s'appelle le fast retransmit que je vais plus developper dans la deuxieme partie de la synthèse.
+- La retransmission se produit lorsque des paquets de données sont perdus, ce qui conduit à un aucun ACK pour confirmer l'arrivée des données. Ce manque d'accusé de réception déclenche un timer, qui mène à la retransmission des paquets de données lorsque ce timer est écoulé. Cela peut aussi arriver si l'émetteur reçoit trois ACK dupliqués pour le même paquet (ce qui signifie que le destinataire a reçu des paquets suivant celui qui est supposé perdu), l'émetteur considère cela comme un signe que le paquet a été perdu cela s'appelle le fast retransmit que je vais plus developper dans la deuxieme partie de la synthèse.
 
 
 
@@ -67,7 +67,7 @@ si elles ne correspondent pas, cela indique qu'une erreur s'est produite pendant
 
 Le controle de flux vise à éviter la surcharge du récepteur en adaptant le débit de l'émetteur à la capacité actuelle du récepteur. Différentes méthodes sont employé en tcp pour contrôler le flux et éviter une surcharge des données.
 
--Le récepteur va lui transmettre sa **receive window** ce qui va déterminer la **send window** de l'émetteur donc le nombre de paquets (ou plus précisément, le nombre d'octets) que l'émetteur peut envoyer avant de devoir attendre un  ACK du récepteur.  La taille de la fenêtre de réception peut changer au cours de la connexion, en fonction de l'espace disponible dans le tampon du récepteur. L'émetteur ne doit pas envoyer plus de données que la taille de la fenêtre de réception du récepteur à tout moment. Si la receive window est pleine (c'est-à-dire, l'émetteur a envoyé des données remplissant la fenêtre, mais n'a pas encore reçu d'ACK), l'émetteur doit arrêter d'envoyer des données et attendre que la fenêtre se libère. Pour optimiser la transmission, le récepteur peut envoyer des ACKs pour des segments spécifiques, permettant à l'émetteur de comprendre quelles parties du flux ont été reçues avec succès et quelles parties peuvent nécessiter une retransmission. TCP utilise une technique appelée sliding window qui permet à receive window de se déplacer au fur et à mesure que les données ont été confirmé par un ACK. Cela signifie que pour chaque segment de données reçu et ou un ACk a été envoyé à l'émetteur , la fenêtre se "déplace" pour accepter de nouveaux segments.
+- Le récepteur va lui transmettre sa **receive window** ce qui va déterminer la **send window** de l'émetteur donc le nombre de paquets (ou plus précisément, le nombre d'octets) que l'émetteur peut envoyer avant de devoir attendre un  ACK du récepteur.  La taille de la fenêtre de réception peut changer au cours de la connexion, en fonction de l'espace disponible dans le tampon du récepteur. L'émetteur ne doit pas envoyer plus de données que la taille de la fenêtre de réception du récepteur à tout moment. Si la receive window est pleine (c'est-à-dire, l'émetteur a envoyé des données remplissant la fenêtre, mais n'a pas encore reçu d'ACK), l'émetteur doit arrêter d'envoyer des données et attendre que la fenêtre se libère. Pour optimiser la transmission, le récepteur peut envoyer des ACKs pour des segments spécifiques, permettant à l'émetteur de comprendre quelles parties du flux ont été reçues avec succès et quelles parties peuvent nécessiter une retransmission. TCP utilise une technique appelée sliding window qui permet à receive window de se déplacer au fur et à mesure que les données ont été confirmé par un ACK. Cela signifie que pour chaque segment de données reçu et ou un ACk a été envoyé à l'émetteur , la fenêtre se "déplace" pour accepter de nouveaux segments.
 
 ![1_KvfIrP_Iwq40uVdRZYGnQg](https://github.com/leonderyckel/synth-se-TCP/assets/147375760/4ebdc29b-1ee2-4566-855c-f76ece24bd48)
 
@@ -102,7 +102,7 @@ Après le Three-way handshake qui initialise la connexion. Ils vont se mettre d'
 
 ### 3) Congestion detection phase
 
--En cas de perte de paquet pendant la congestion avoidance (détectée par un timeout ou par la réception de trois accusés de réception dupliqués), TCP réagit en réduisant de moitié la valeur actuelle de ssthresh et en ajustant cwnd. Si la perte est détectée par un timeout, cwnd est réinitialisé à 1 MSS, ce qui signifie que TCP recommence avec une phase slow start. Si la perte est détectée par des accusés de réception dupliqués, TCP entre généralement dans une phase de Fast Recovery (expliqué ci-dessus) où cwnd est réduit à ssthresh mais pas à 1 MSS, permettant ainsi une reprise plus rapide.
+- En cas de perte de paquet pendant la congestion avoidance (détectée par un timeout ou par la réception de trois accusés de réception dupliqués), TCP réagit en réduisant de moitié la valeur actuelle de ssthresh et en ajustant cwnd. Si la perte est détectée par un timeout, cwnd est réinitialisé à 1 MSS, ce qui signifie que TCP recommence avec une phase slow start. Si la perte est détectée par des accusés de réception dupliqués, TCP entre généralement dans une phase de Fast Recovery (expliqué ci-dessus) où cwnd est réduit à ssthresh mais pas à 1 MSS, permettant ainsi une reprise plus rapide.
 
 ### 4) Fast Retransmit et Fast recovery
 
