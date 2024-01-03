@@ -4,7 +4,7 @@ Léon de Ryckel, 2TL2, 31/12/2023
 
 ## A) Les mécanismes mis en oeuvre pour garantir la fiabilité de la transmission
 
-Le protocole tcp opère sur la couche de transport et y assure une fiabilité dans la transmission et nous allons voir dans cette première partie de la synthèse les différents mécanismes mis en oeuvre par tcp pour garantir cette fiabilité:
+Le protocole tcp opère sur la couche de transport et y assure une fiabilité dans les transmissions et nous allons voir dans cette première partie de la synthèse les différents mécanismes mis en oeuvre par tcp pour garantir cette fiabilité:
 <img width="1139" alt="Capture d’écran 2023-12-31 à 15 56 17" src="https://github.com/leonderyckel/synth-se-TCP/assets/147375760/9e219e70-5569-49ff-b233-fac51b5ed8ad">
 <br> Voici la structure d'un segment tcp. Nous allons donc nous baser la dessus pour voir tous les mécanismes qui y sont mis en oeuvre.
 
